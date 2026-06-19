@@ -12,11 +12,22 @@ export const customerRepository = {
       );
     }
     result.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-    return result;
+    
+    return result.map(customer => ({
+      ...customer,
+      order_count: db.orders.filter(o => o.customer_id === customer.id).length,
+    }));
   },
 
   async getById(id: number): Promise<Customer | undefined> {
-    return db.customers.find(c => c.id === id);
+    const customer = db.customers.find(c => c.id === id);
+    if (customer) {
+      return {
+        ...customer,
+        order_count: db.orders.filter(o => o.customer_id === id).length,
+      };
+    }
+    return undefined;
   },
 
   async create(data: Omit<Customer, 'id' | 'created_at' | 'updated_at'>): Promise<Customer> {
@@ -79,12 +90,13 @@ export const customerRepository = {
     return visits;
   },
 
-  async addVisit(customerId: number, content: string, visitDate: string): Promise<VisitRecord> {
+  async addVisit(customerId: number, content: string, visitDate: string, nextFollowDate?: string): Promise<VisitRecord> {
     const newVisit: VisitRecord = {
       id: getNextId('visits'),
       customer_id: customerId,
       content,
       visit_date: visitDate,
+      next_follow_date: nextFollowDate,
       created_at: now(),
     };
     db.visits.push(newVisit);
@@ -124,7 +136,7 @@ export const customerRepository = {
   },
 
   async createVisit(customerId: number, data: Omit<VisitRecord, 'id' | 'customer_id' | 'created_at'>): Promise<VisitRecord> {
-    return this.addVisit(customerId, data.content, data.visit_date);
+    return this.addVisit(customerId, data.content, data.visit_date, data.next_follow_date);
   },
 
   async removeVisit(id: number): Promise<boolean> {

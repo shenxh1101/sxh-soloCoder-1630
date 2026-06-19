@@ -5,6 +5,7 @@ import {
   ClipboardList,
   BarChart3,
   Settings,
+  MessageSquareHeart,
 } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 
@@ -18,6 +19,7 @@ const menuItems: MenuItem[] = [
   { label: '仪表盘', path: '/', icon: LayoutDashboard },
   { label: '客户管理', path: '/customers', icon: Users },
   { label: '订单管理', path: '/orders', icon: ClipboardList },
+  { label: '回访看板', path: '/follow-up', icon: MessageSquareHeart },
   { label: '统计报表', path: '/statistics', icon: BarChart3 },
   { label: '基础配置', path: '/settings', icon: Settings },
 ];

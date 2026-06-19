@@ -1,4 +1,6 @@
 import { db, saveDatabase, getNextId, now } from '../db';
+import path from 'path';
+import fs from 'fs';
 import type {
   Order,
   OrderItem,
@@ -354,12 +356,25 @@ export const orderRepository = {
     return photo;
   },
 
-  async deletePhoto(photoId: number): Promise<void> {
+  async deletePhoto(photoId: number): Promise<boolean> {
     const index = db.orderPhotos.findIndex(p => p.id === photoId);
-    if (index !== -1) {
-      db.orderPhotos.splice(index, 1);
-      saveDatabase();
+    if (index === -1) {
+      return false;
     }
+    
+    const photo = db.orderPhotos[index];
+    const filePath = path.join(process.cwd(), 'uploads', photo.file_name);
+    try {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+    } catch (error) {
+      console.error('Failed to delete photo file:', error);
+    }
+    
+    db.orderPhotos.splice(index, 1);
+    saveDatabase();
+    return true;
   },
 
   async getStatusHistory(orderId: number): Promise<StatusHistory[]> {

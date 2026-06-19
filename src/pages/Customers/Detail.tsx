@@ -38,6 +38,7 @@ export default function CustomerDetail() {
   const [visitForm, setVisitForm] = useState<AddVisitDto>({
     content: '',
     visit_date: new Date().toISOString().split('T')[0],
+    next_follow_date: '',
   });
   const [submitLoading, setSubmitLoading] = useState(false);
 
@@ -54,6 +55,7 @@ export default function CustomerDetail() {
     setVisitForm({
       content: '',
       visit_date: new Date().toISOString().split('T')[0],
+      next_follow_date: '',
     });
     setVisitModalOpen(true);
   };
@@ -172,7 +174,7 @@ export default function CustomerDetail() {
             title="订单记录"
             right={
               <span className="text-sm text-gray-500">
-                共 {customerOrders.length} 个订单
+                共 {currentCustomer?.order_count || customerOrders.length} 个订单
               </span>
             }
           />
@@ -276,6 +278,12 @@ export default function CustomerDetail() {
                     <p className="text-sm text-gray-600 leading-relaxed">
                       {visit.content}
                     </p>
+                    {visit.next_follow_date && (
+                      <div className="mt-2 flex items-center gap-1 text-xs text-accent-600">
+                        <Calendar className="w-3 h-3" />
+                        <span>下次跟进: {formatDate(visit.next_follow_date)}</span>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -306,13 +314,23 @@ export default function CustomerDetail() {
         }
       >
         <div className="space-y-4">
-          <Input
-            label="回访日期"
-            name="visit_date"
-            type="date"
-            value={visitForm.visit_date}
-            onChange={(e) => setVisitForm({ ...visitForm, visit_date: e.target.value })}
-          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input
+              label="回访日期"
+              name="visit_date"
+              type="date"
+              value={visitForm.visit_date}
+              onChange={(e) => setVisitForm({ ...visitForm, visit_date: e.target.value })}
+            />
+            <Input
+              label="下次跟进日期"
+              name="next_follow_date"
+              type="date"
+              value={visitForm.next_follow_date}
+              onChange={(e) => setVisitForm({ ...visitForm, next_follow_date: e.target.value })}
+              placeholder="可选，设置下次提醒时间"
+            />
+          </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1.5">
               回访内容

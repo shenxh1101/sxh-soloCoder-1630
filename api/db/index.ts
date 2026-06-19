@@ -41,6 +41,7 @@ function initDatabase() {
   if (fs.existsSync(DB_FILE)) {
     const content = fs.readFileSync(DB_FILE, 'utf-8');
     db = JSON.parse(content);
+    migrateData();
     initNextIds();
   } else {
     db = {
@@ -56,6 +57,21 @@ function initDatabase() {
       factories: [],
     };
     seedData();
+    saveDatabase();
+  }
+}
+
+function migrateData() {
+  let migrated = false;
+  
+  for (const photo of db.orderPhotos) {
+    if (photo.file_path && !photo.file_path.startsWith('/uploads/')) {
+      photo.file_path = `/uploads/${photo.file_name}`;
+      migrated = true;
+    }
+  }
+  
+  if (migrated) {
     saveDatabase();
   }
 }

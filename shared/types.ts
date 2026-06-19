@@ -24,6 +24,7 @@ export interface Customer {
   remark: string;
   created_at: string;
   updated_at: string;
+  order_count?: number;
 }
 
 export interface VisitRecord {
@@ -31,6 +32,7 @@ export interface VisitRecord {
   customer_id: number;
   content: string;
   visit_date: string;
+  next_follow_date?: string;
   created_at: string;
 }
 
@@ -149,7 +151,22 @@ export interface FactoryStats {
   id: number;
   name: string;
   orderCount: number;
-  avgDeliveryDays: number;
+  shippedCount: number;
+  avgShipDays: number;
+}
+
+export interface FollowUpCustomer {
+  id: number;
+  customer_id: number;
+  customer_name: string;
+  customer_phone: string;
+  customer_address: string;
+  order_id: number;
+  order_no: string;
+  completed_date: string;
+  days_since_completed: number;
+  last_visit_date: string | null;
+  days_since_last_visit: number | null;
 }
 
 export interface CreateOrderDto {

@@ -1,5 +1,5 @@
 import { db } from '../db';
-import type { OverviewStats, MonthlyStats, ColorStats, FactoryStats, OrderStatus } from '../../shared/types';
+import type { OverviewStats, MonthlyStats, ColorStats, FactoryStats, OrderStatus, FollowUpCustomer } from '../../shared/types';
 
 const ORDER_STATUSES: OrderStatus[] = ['ordered', 'producing', 'shipped', 'pending_install', 'completed'];
 
@@ -93,35 +93,48 @@ export const statisticsRepository = {
 
   async getFactoryStats(): Promise<FactoryStats[]> {
     const result: FactoryStats[] = [];
+    const shippedStatuses = ['shipped', 'pending_install', 'completed'];
 
     for (const factory of db.factories) {
       const factoryOrders = db.orders.filter(o => o.factory_id === factory.id);
       const orderCount = factoryOrders.length;
 
-      let totalDeliveryDays = 0;
-      let deliveredCount = 0;
+      let totalShipDays = 0;
+      let shippedCount = 0;
 
       for (const order of factoryOrders) {
-        if (order.install_date) {
+        if (!shippedStatuses.includes(order.status)) continue;
+        
+        const shippedHistory = db.statusHistory
+          .filter(s => s.order_id === order.id && s.status === 'shipped')
+          .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0];
+        
+        if (shippedHistory) {
           const orderDate = new Date(order.order_date);
-          const installDate = new Date(order.install_date);
-          const diffDays = Math.floor((installDate.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
-          totalDeliveryDays += diffDays;
-          deliveredCount++;
+          const shipDate = new Date(shippedHistory.created_at);
+          const diffDays = Math.ceil((shipDate.getTime() - orderDate.getTime()) / (1000 * 60 * 60 * 24));
+          totalShipDays += diffDays;
+          shippedCount++;
         }
       }
 
-      const avgDeliveryDays = deliveredCount > 0 ? totalDeliveryDays / deliveredCount : 0;
+      const avgShipDays = shippedCount > 0 ? totalShipDays / shippedCount : 0;
 
       result.push({
         id: factory.id,
         name: factory.name,
         orderCount,
-        avgDeliveryDays: Math.round(avgDeliveryDays * 10) / 10,
+        shippedCount,
+        avgShipDays: Math.round(avgShipDays * 10) / 10,
       });
     }
 
     result.sort((a, b) => {
+      if (a.avgShipDays > 0 && b.avgShipDays > 0) {
+        return a.avgShipDays - b.avgShipDays;
+      }
+      if (a.avgShipDays > 0) return -1;
+      if (b.avgShipDays > 0) return 1;
       if (b.orderCount !== a.orderCount) return b.orderCount - a.orderCount;
       const factoryA = db.factories.find(f => f.id === a.id);
       const factoryB = db.factories.find(f => f.id === b.id);
@@ -130,6 +143,66 @@ export const statisticsRepository = {
         return factoryA.id - factoryB.id;
       }
       return 0;
+    });
+
+    return result;
+  },
+
+  async getFollowUpCustomers(minDaysSinceCompleted: number = 7): Promise<FollowUpCustomer[]> {
+    const now = new Date();
+    const result: FollowUpCustomer[] = [];
+
+    const completedOrders = db.orders.filter(o => o.status === 'completed');
+
+    for (const order of completedOrders) {
+      if (!order.install_date) continue;
+
+      const completedDate = new Date(order.install_date);
+      const daysSinceCompleted = Math.floor((now.getTime() - completedDate.getTime()) / (1000 * 60 * 60 * 24));
+
+      if (daysSinceCompleted < minDaysSinceCompleted) continue;
+
+      const customerVisits = db.visits
+        .filter(v => v.customer_id === order.customer_id)
+        .sort((a, b) => new Date(b.visit_date).getTime() - new Date(a.visit_date).getTime());
+      
+      const lastVisit = customerVisits[0];
+      const lastVisitDate = lastVisit ? lastVisit.visit_date : null;
+      let daysSinceLastVisit: number | null = null;
+      
+      if (lastVisitDate) {
+        daysSinceLastVisit = Math.floor((now.getTime() - new Date(lastVisitDate).getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      if (lastVisitDate && daysSinceLastVisit !== null && daysSinceLastVisit < minDaysSinceCompleted) {
+        continue;
+      }
+
+      const customer = db.customers.find(c => c.id === order.customer_id);
+      if (!customer) continue;
+
+      result.push({
+        id: order.id,
+        customer_id: customer.id,
+        customer_name: customer.name,
+        customer_phone: customer.phone,
+        customer_address: customer.address,
+        order_id: order.id,
+        order_no: order.order_no,
+        completed_date: order.install_date,
+        days_since_completed: daysSinceCompleted,
+        last_visit_date: lastVisitDate,
+        days_since_last_visit: daysSinceLastVisit,
+      });
+    }
+
+    result.sort((a, b) => {
+      if (a.days_since_last_visit !== null && b.days_since_last_visit !== null) {
+        return b.days_since_last_visit - a.days_since_last_visit;
+      }
+      if (a.days_since_last_visit !== null) return -1;
+      if (b.days_since_last_visit !== null) return 1;
+      return b.days_since_completed - a.days_since_completed;
     });
 
     return result;

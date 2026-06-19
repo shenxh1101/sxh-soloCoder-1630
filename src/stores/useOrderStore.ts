@@ -10,6 +10,7 @@ import {
   type GetOrdersParams,
   type OrderListResponse,
 } from '../api/orders';
+import { useCustomerStore } from './useCustomerStore';
 
 interface OrderState {
   orders: Order[];
@@ -72,6 +73,9 @@ export const useOrderStore = create<OrderState>((set) => ({
         orders: [newOrder, ...state.orders],
         loading: false,
       }));
+      const customerId = data.customer_id;
+      const customerStore = useCustomerStore.getState();
+      customerStore.fetchCustomers();
       return newOrder;
     } catch (error) {
       set({ error: error instanceof Error ? error.message : 'Failed to create order', loading: false });
@@ -97,12 +101,18 @@ export const useOrderStore = create<OrderState>((set) => ({
   deleteOrder: async (id: number) => {
     set({ loading: true, error: null });
     try {
+      const orderToDelete = (await getOrder(id)) as Order;
       await deleteOrder(id);
       set((state) => ({
         orders: state.orders.filter((o) => o.id !== id),
         currentOrder: state.currentOrder?.id === id ? null : state.currentOrder,
         loading: false,
       }));
+      const customerId = orderToDelete?.customer_id;
+      if (customerId) {
+        const customerStore = useCustomerStore.getState();
+        customerStore.fetchCustomers();
+      }
     } catch (error) {
       set({ error: error instanceof Error ? error.message : 'Failed to delete order', loading: false });
       throw error;

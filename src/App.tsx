@@ -7,6 +7,7 @@ import OrderDetail from "@/pages/Orders/Detail";
 import NewOrder from "@/pages/Orders/New";
 import Statistics from "@/pages/Statistics";
 import Settings from "@/pages/Settings";
+import FollowUp from "@/pages/FollowUp";
 import Layout from "@/components/Layout";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/orders/new" element={<NewOrder />} />
           <Route path="/orders/:id" element={<OrderDetail />} />
           <Route path="/statistics" element={<Statistics />} />
+          <Route path="/follow-up" element={<FollowUp />} />
           <Route path="/settings" element={<Settings />} />
         </Routes>
       </Layout>

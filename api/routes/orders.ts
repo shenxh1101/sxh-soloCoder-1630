@@ -200,7 +200,8 @@ router.post('/:id/photos', upload.single('photo'), async (req: Request, res: Res
       })
       return
     }
-    const photo = await orderService.addPhoto(id, req.file.path, req.file.filename)
+    const photoUrl = `/uploads/${req.file.filename}`
+    const photo = await orderService.addPhoto(id, photoUrl, req.file.filename)
     res.status(201).json({
       success: true,
       data: photo,

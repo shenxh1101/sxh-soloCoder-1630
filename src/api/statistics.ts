@@ -4,6 +4,7 @@ import type {
   MonthlyStats,
   ColorStats,
   FactoryStats,
+  FollowUpCustomer,
 } from 'shared/types';
 
 export function getOverview(): Promise<OverviewStats> {
@@ -20,4 +21,8 @@ export function getColorStats(): Promise<ColorStats[]> {
 
 export function getFactoryStats(): Promise<FactoryStats[]> {
   return get<FactoryStats[]>('/statistics/factories');
+}
+
+export function getFollowUpCustomers(days?: number): Promise<FollowUpCustomer[]> {
+  return get<FollowUpCustomer[]>('/statistics/follow-up', { days });
 }

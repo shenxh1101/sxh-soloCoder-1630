@@ -301,7 +301,7 @@ export default function Statistics() {
                 <span>厂家发货统计</span>
               </div>
             }
-            description="各厂家的订单数和平均发货天数"
+            description="各厂家从下单到发货的平均天数，按发货速度排序"
           />
           <Card.Body>
             {loading ? (
@@ -315,7 +315,6 @@ export default function Statistics() {
             ) : (
               <div className="space-y-3">
                 {factoryStats
-                  .sort((a, b) => b.orderCount - a.orderCount)
                   .map((factory, index) => (
                     <div
                       key={factory.id}
@@ -323,12 +322,10 @@ export default function Statistics() {
                     >
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                          index === 0
-                            ? 'bg-yellow-400 text-white'
-                            : index === 1
-                            ? 'bg-gray-400 text-white'
-                            : index === 2
-                            ? 'bg-amber-600 text-white'
+                          factory.avgShipDays > 0 && factory.avgShipDays <= 7
+                            ? 'bg-green-500 text-white'
+                            : factory.avgShipDays > 0
+                            ? 'bg-yellow-500 text-white'
                             : 'bg-gray-200 text-gray-600'
                         }`}
                       >
@@ -345,41 +342,38 @@ export default function Statistics() {
                               {factory.orderCount}
                             </span>
                           </span>
-                          <span className="text-xs text-gray-500">
-                            平均发货:{' '}
+                          {factory.shippedCount > 0 && (
+                            <span className="text-xs text-gray-500">
+                              已发货:{' '}
+                              <span className="font-medium text-green-600">
+                                {factory.shippedCount}
+                              </span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end">
+                        {factory.avgShipDays > 0 ? (
+                          <>
                             <span
-                              className={`font-medium ${
-                                factory.avgDeliveryDays <= 7
+                              className={`text-sm font-bold ${
+                                factory.avgShipDays <= 7
                                   ? 'text-green-600'
-                                  : factory.avgDeliveryDays <= 15
+                                  : factory.avgShipDays <= 15
                                   ? 'text-yellow-600'
                                   : 'text-red-600'
                               }`}
                             >
-                              {factory.avgDeliveryDays} 天
+                              {factory.avgShipDays} 天
                             </span>
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex flex-col items-end">
-                        <div className="text-xs text-gray-400">发货效率</div>
-                        <div className="w-20 h-2 bg-gray-200 rounded-full mt-1 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${
-                              factory.avgDeliveryDays <= 7
-                                ? 'bg-green-500'
-                                : factory.avgDeliveryDays <= 15
-                                ? 'bg-yellow-500'
-                                : 'bg-red-500'
-                            }`}
-                            style={{
-                              width: `${Math.max(
-                                10,
-                                100 - factory.avgDeliveryDays * 3
-                              )}%`,
-                            }}
-                          ></div>
-                        </div>
+                            <span className="text-xs text-gray-400">平均发货</span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="text-sm font-medium text-gray-400">暂无</span>
+                            <span className="text-xs text-gray-400">发货数据</span>
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}

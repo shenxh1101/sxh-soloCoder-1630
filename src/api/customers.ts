@@ -13,6 +13,7 @@ export interface UpdateCustomerDto extends Partial<CreateCustomerDto> {}
 export interface AddVisitDto {
   content: string;
   visit_date: string;
+  next_follow_date?: string;
 }
 
 export function getCustomers(keyword?: string): Promise<Customer[]> {

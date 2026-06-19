@@ -82,10 +82,6 @@ export default function Customers() {
     }
   };
 
-  const getOrderCount = (customerId: number) => {
-    return Math.floor(Math.random() * 10) + 1;
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
@@ -161,7 +157,7 @@ export default function Customers() {
                   <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
                     <div className="flex items-center text-sm text-gray-500">
                       <FileText className="w-4 h-4 mr-1.5" />
-                      <span>{getOrderCount(customer.id)} 个订单</span>
+                      <span>{customer.order_count || 0} 个订单</span>
                     </div>
                     <span className="text-xs text-accent-500 font-medium">查看详情 →</span>
                   </div>

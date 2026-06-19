@@ -19,15 +19,19 @@ import {
   Truck,
   Settings,
   Calculator,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import Card from '@/components/Card';
 import Button from '@/components/Button';
 import StatusBadge from '@/components/StatusBadge';
+import Modal from '@/components/Modal';
 import { getOrder, updateOrderStatus, uploadPhoto, deletePhoto } from '@/api/orders';
 import type {
   Order,
   OrderStatus,
   OrderItem,
+  OrderPhoto,
   MaterialCalculation,
 } from 'shared/types';
 import { cn } from '@/lib/utils';
@@ -57,6 +61,8 @@ export default function OrderDetail() {
   const [loading, setLoading] = useState(true);
   const [updatingStatus, setUpdatingStatus] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [previewPhoto, setPreviewPhoto] = useState<OrderPhoto | null>(null);
+  const [deletingPhotoId, setDeletingPhotoId] = useState<number | null>(null);
 
   const fetchOrder = useCallback(async () => {
     if (!id) return;
@@ -155,8 +161,9 @@ export default function OrderDetail() {
   };
 
   const handleDeletePhoto = async (photoId: number) => {
-    if (!order) return;
+    if (!order || !window.confirm('确定要删除这张照片吗？')) return;
     try {
+      setDeletingPhotoId(photoId);
       await deletePhoto(order.id, photoId);
       setOrder((prev) => {
         if (!prev) return prev;
@@ -167,6 +174,8 @@ export default function OrderDetail() {
       });
     } catch (error) {
       console.error('Failed to delete photo:', error);
+    } finally {
+      setDeletingPhotoId(null);
     }
   };
 
@@ -498,16 +507,32 @@ export default function OrderDetail() {
                   <img
                     src={photo.file_path}
                     alt={photo.file_name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover cursor-pointer transition-transform hover:scale-105"
+                    onClick={() => setPreviewPhoto(photo)}
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <button
-                      onClick={() => handleDeletePhoto(photo.id)}
-                      className="p-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                  <button
+                    onClick={() => setPreviewPhoto(photo)}
+                    className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100"
+                  >
+                    <ZoomIn className="w-8 h-8 text-white" />
+                  </button>
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <p className="text-white text-xs truncate">{photo.file_name}</p>
                   </div>
+                  <button
+                    onClick={() => handleDeletePhoto(photo.id)}
+                    disabled={deletingPhotoId === photo.id}
+                    className={cn(
+                      'absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors opacity-0 group-hover:opacity-100',
+                      deletingPhotoId === photo.id && 'opacity-100 cursor-not-allowed'
+                    )}
+                  >
+                    {deletingPhotoId === photo.id ? (
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      <Trash2 className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
               ))}
             </div>
@@ -587,6 +612,36 @@ export default function OrderDetail() {
           )}
         </div>
       </div>
+
+      <Modal
+        open={!!previewPhoto}
+        onClose={() => setPreviewPhoto(null)}
+        className="max-w-5xl"
+      >
+        {previewPhoto && (
+          <div className="relative">
+            <button
+              onClick={() => setPreviewPhoto(null)}
+              className="absolute -top-2 -right-2 z-10 p-2 bg-gray-900/80 hover:bg-gray-900 text-white rounded-full transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="flex items-center justify-center bg-gray-900 rounded-lg overflow-hidden">
+              <img
+                src={previewPhoto.file_path}
+                alt={previewPhoto.file_name}
+                className="max-h-[80vh] w-auto object-contain"
+              />
+            </div>
+            <div className="mt-4 flex items-center justify-between px-2">
+              <p className="text-sm text-gray-600">{previewPhoto.file_name}</p>
+              <p className="text-sm text-gray-400">
+                {new Date(previewPhoto.created_at).toLocaleString('zh-CN')}
+              </p>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }
