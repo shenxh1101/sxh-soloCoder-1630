@@ -1,0 +1,523 @@
+{
+  "customers": [
+    {
+      "name": "张伟",
+      "phone": "13900139001",
+      "address": "阳光花园3栋2单元501室",
+      "remark": "老客户，人很好",
+      "id": 1,
+      "created_at": "2026-05-20T18:35:26.086Z",
+      "updated_at": "2026-05-20T18:35:26.086Z"
+    },
+    {
+      "name": "李娜",
+      "phone": "13900139002",
+      "address": "绿城小区8栋1单元1203室",
+      "remark": "对质量要求高",
+      "id": 2,
+      "created_at": "2026-05-21T18:35:26.086Z",
+      "updated_at": "2026-05-21T18:35:26.086Z"
+    },
+    {
+      "name": "王强",
+      "phone": "13900139003",
+      "address": "锦绣家园5栋3单元802室",
+      "remark": "朋友介绍的",
+      "id": 3,
+      "created_at": "2026-05-22T18:35:26.086Z",
+      "updated_at": "2026-05-22T18:35:26.086Z"
+    },
+    {
+      "name": "刘芳",
+      "phone": "13900139004",
+      "address": "幸福里小区10栋2单元601室",
+      "remark": "全款客户",
+      "id": 4,
+      "created_at": "2026-05-23T18:35:26.086Z",
+      "updated_at": "2026-05-23T18:35:26.086Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "order_no": "DW202605001",
+      "customer_id": 1,
+      "color_id": 1,
+      "glass_id": 2,
+      "hardware_id": 1,
+      "factory_id": 1,
+      "status": "completed",
+      "total_price": 12800,
+      "order_date": "2026-05-25",
+      "install_date": "2026-06-14",
+      "remark": "",
+      "created_at": "2026-05-25T18:35:26.086Z",
+      "updated_at": "2026-05-25T18:35:26.086Z"
+    },
+    {
+      "id": 2,
+      "order_no": "DW202606002",
+      "customer_id": 2,
+      "color_id": 2,
+      "glass_id": 2,
+      "hardware_id": 2,
+      "factory_id": 1,
+      "status": "shipped",
+      "total_price": 15600,
+      "order_date": "2026-06-01",
+      "install_date": null,
+      "remark": "",
+      "created_at": "2026-06-01T18:35:26.086Z",
+      "updated_at": "2026-06-01T18:35:26.086Z"
+    },
+    {
+      "id": 3,
+      "order_no": "DW202606003",
+      "customer_id": 3,
+      "color_id": 3,
+      "glass_id": 3,
+      "hardware_id": 1,
+      "factory_id": 2,
+      "status": "producing",
+      "total_price": 22000,
+      "order_date": "2026-06-09",
+      "install_date": null,
+      "remark": "",
+      "created_at": "2026-06-09T18:35:26.086Z",
+      "updated_at": "2026-06-09T18:35:26.086Z"
+    },
+    {
+      "id": 4,
+      "order_no": "DW202606004",
+      "customer_id": 4,
+      "color_id": 1,
+      "glass_id": 2,
+      "hardware_id": 3,
+      "factory_id": 1,
+      "status": "pending_install",
+      "total_price": 9800,
+      "order_date": "2026-06-05",
+      "install_date": null,
+      "remark": "",
+      "created_at": "2026-06-05T18:35:26.086Z",
+      "updated_at": "2026-06-05T18:35:26.086Z"
+    },
+    {
+      "id": 5,
+      "order_no": "DW202606005",
+      "customer_id": 1,
+      "color_id": 5,
+      "glass_id": 1,
+      "hardware_id": 4,
+      "factory_id": 2,
+      "status": "shipped",
+      "total_price": 6500,
+      "order_date": "2026-06-16",
+      "install_date": null,
+      "remark": "",
+      "created_at": "2026-06-16T18:35:26.086Z",
+      "updated_at": "2026-06-19T18:53:28.921Z"
+    },
+    {
+      "id": 6,
+      "order_no": "DW202605006",
+      "customer_id": 2,
+      "color_id": 4,
+      "glass_id": 2,
+      "hardware_id": 1,
+      "factory_id": 1,
+      "status": "completed",
+      "total_price": 18500,
+      "order_date": "2026-05-10",
+      "install_date": "2026-05-20",
+      "remark": "",
+      "created_at": "2026-05-10T18:35:26.086Z",
+      "updated_at": "2026-05-10T18:35:26.086Z"
+    }
+  ],
+  "orderItems": [
+    {
+      "id": 1,
+      "order_id": 1,
+      "name": "客厅落地窗",
+      "width": 2.4,
+      "height": 2.1,
+      "quantity": 1,
+      "remark": "外开"
+    },
+    {
+      "id": 2,
+      "order_id": 1,
+      "name": "主卧窗户",
+      "width": 1.8,
+      "height": 1.5,
+      "quantity": 1,
+      "remark": "推拉"
+    },
+    {
+      "id": 3,
+      "order_id": 1,
+      "name": "次卧窗户",
+      "width": 1.5,
+      "height": 1.5,
+      "quantity": 1,
+      "remark": "推拉"
+    },
+    {
+      "id": 4,
+      "order_id": 2,
+      "name": "阳台推拉门",
+      "width": 3.6,
+      "height": 2.4,
+      "quantity": 1,
+      "remark": "四扇推拉"
+    },
+    {
+      "id": 5,
+      "order_id": 2,
+      "name": "厨房窗户",
+      "width": 1.2,
+      "height": 1.5,
+      "quantity": 1,
+      "remark": "外开"
+    },
+    {
+      "id": 6,
+      "order_id": 2,
+      "name": "卫生间窗户",
+      "width": 0.6,
+      "height": 0.8,
+      "quantity": 2,
+      "remark": "磨砂玻璃"
+    },
+    {
+      "id": 7,
+      "order_id": 3,
+      "name": "客厅大窗",
+      "width": 4.2,
+      "height": 2.2,
+      "quantity": 1,
+      "remark": "落地窗"
+    },
+    {
+      "id": 8,
+      "order_id": 3,
+      "name": "主卧飘窗",
+      "width": 2,
+      "height": 1.8,
+      "quantity": 1,
+      "remark": "内开内倒"
+    },
+    {
+      "id": 9,
+      "order_id": 3,
+      "name": "次卧窗户",
+      "width": 1.6,
+      "height": 1.5,
+      "quantity": 2,
+      "remark": "推拉"
+    },
+    {
+      "id": 10,
+      "order_id": 4,
+      "name": "卧室窗户",
+      "width": 1.5,
+      "height": 1.5,
+      "quantity": 3,
+      "remark": "外开"
+    },
+    {
+      "id": 11,
+      "order_id": 4,
+      "name": "厨房窗户",
+      "width": 1,
+      "height": 1.2,
+      "quantity": 1,
+      "remark": "推拉"
+    },
+    {
+      "id": 12,
+      "order_id": 5,
+      "name": "卫生间窗户",
+      "width": 0.8,
+      "height": 1,
+      "quantity": 2,
+      "remark": "磨砂"
+    },
+    {
+      "id": 13,
+      "order_id": 5,
+      "name": "阳台窗户",
+      "width": 2,
+      "height": 1.5,
+      "quantity": 1,
+      "remark": "推拉"
+    },
+    {
+      "id": 14,
+      "order_id": 6,
+      "name": "全屋门窗",
+      "width": 3,
+      "height": 2,
+      "quantity": 4,
+      "remark": "套装"
+    }
+  ],
+  "orderPhotos": [],
+  "statusHistory": [
+    {
+      "id": 1,
+      "order_id": 1,
+      "status": "ordered",
+      "created_at": "2026-05-30T18:35:26.086Z"
+    },
+    {
+      "id": 2,
+      "order_id": 1,
+      "status": "producing",
+      "created_at": "2026-06-04T18:35:26.086Z"
+    },
+    {
+      "id": 3,
+      "order_id": 1,
+      "status": "shipped",
+      "created_at": "2026-06-09T18:35:26.086Z"
+    },
+    {
+      "id": 4,
+      "order_id": 1,
+      "status": "pending_install",
+      "created_at": "2026-06-14T18:35:26.086Z"
+    },
+    {
+      "id": 5,
+      "order_id": 1,
+      "status": "completed",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 6,
+      "order_id": 2,
+      "status": "ordered",
+      "created_at": "2026-06-07T18:35:26.086Z"
+    },
+    {
+      "id": 7,
+      "order_id": 2,
+      "status": "producing",
+      "created_at": "2026-06-13T18:35:26.086Z"
+    },
+    {
+      "id": 8,
+      "order_id": 2,
+      "status": "shipped",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 9,
+      "order_id": 3,
+      "status": "ordered",
+      "created_at": "2026-06-14T18:35:26.086Z"
+    },
+    {
+      "id": 10,
+      "order_id": 3,
+      "status": "producing",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 11,
+      "order_id": 4,
+      "status": "ordered",
+      "created_at": "2026-06-09T18:35:26.086Z"
+    },
+    {
+      "id": 12,
+      "order_id": 4,
+      "status": "producing",
+      "created_at": "2026-06-12T18:35:26.086Z"
+    },
+    {
+      "id": 13,
+      "order_id": 4,
+      "status": "shipped",
+      "created_at": "2026-06-16T18:35:26.086Z"
+    },
+    {
+      "id": 14,
+      "order_id": 4,
+      "status": "pending_install",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 15,
+      "order_id": 5,
+      "status": "ordered",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 16,
+      "order_id": 6,
+      "status": "ordered",
+      "created_at": "2026-05-18T18:35:26.086Z"
+    },
+    {
+      "id": 17,
+      "order_id": 6,
+      "status": "producing",
+      "created_at": "2026-05-26T18:35:26.086Z"
+    },
+    {
+      "id": 18,
+      "order_id": 6,
+      "status": "shipped",
+      "created_at": "2026-06-03T18:35:26.086Z"
+    },
+    {
+      "id": 19,
+      "order_id": 6,
+      "status": "pending_install",
+      "created_at": "2026-06-11T18:35:26.086Z"
+    },
+    {
+      "id": 20,
+      "order_id": 6,
+      "status": "completed",
+      "created_at": "2026-06-19T18:35:26.086Z"
+    },
+    {
+      "id": 21,
+      "order_id": 5,
+      "status": "producing",
+      "created_at": "2026-06-19T18:50:29.447Z"
+    },
+    {
+      "id": 22,
+      "order_id": 5,
+      "status": "shipped",
+      "created_at": "2026-06-19T18:53:28.921Z"
+    }
+  ],
+  "visits": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "content": "第一次上门量尺，客户喜欢灰色，双层中空玻璃",
+      "visit_date": "2026-05-24",
+      "created_at": "2026-05-24T18:35:26.086Z"
+    },
+    {
+      "id": 2,
+      "customer_id": 1,
+      "content": "安装完成回访，客户很满意",
+      "visit_date": "2026-06-15",
+      "created_at": "2026-06-15T18:35:26.086Z"
+    },
+    {
+      "id": 3,
+      "customer_id": 2,
+      "content": "电话沟通方案，确定白色型材",
+      "visit_date": "2026-05-31",
+      "created_at": "2026-05-31T18:35:26.086Z"
+    },
+    {
+      "id": 4,
+      "customer_id": 3,
+      "content": "客户到店看样，选定咖啡色",
+      "visit_date": "2026-06-08",
+      "created_at": "2026-06-08T18:35:26.086Z"
+    }
+  ],
+  "colors": [
+    {
+      "name": "灰色",
+      "color_code": "#6b7280",
+      "sort_order": 1,
+      "id": 1
+    },
+    {
+      "name": "白色",
+      "color_code": "#f5f5f5",
+      "sort_order": 2,
+      "id": 2
+    },
+    {
+      "name": "咖啡色",
+      "color_code": "#92400e",
+      "sort_order": 3,
+      "id": 3
+    },
+    {
+      "name": "黑色",
+      "color_code": "#1f2937",
+      "sort_order": 4,
+      "id": 4
+    },
+    {
+      "name": "香槟色",
+      "color_code": "#d4a574",
+      "sort_order": 5,
+      "id": 5
+    }
+  ],
+  "glasses": [
+    {
+      "name": "单层钢化",
+      "sort_order": 1,
+      "id": 1
+    },
+    {
+      "name": "双层中空",
+      "sort_order": 2,
+      "id": 2
+    },
+    {
+      "name": "三层中空",
+      "sort_order": 3,
+      "id": 3
+    },
+    {
+      "name": "夹胶玻璃",
+      "sort_order": 4,
+      "id": 4
+    }
+  ],
+  "hardwares": [
+    {
+      "name": "坚朗",
+      "sort_order": 1,
+      "id": 1
+    },
+    {
+      "name": "合和",
+      "sort_order": 2,
+      "id": 2
+    },
+    {
+      "name": "国强",
+      "sort_order": 3,
+      "id": 3
+    },
+    {
+      "name": "立兴",
+      "sort_order": 4,
+      "id": 4
+    }
+  ],
+  "factories": [
+    {
+      "name": "鑫盛门窗厂",
+      "contact": "张经理",
+      "phone": "13800138001",
+      "sort_order": 1,
+      "id": 1
+    },
+    {
+      "name": "恒达铝材厂",
+      "contact": "李厂长",
+      "phone": "13800138002",
+      "sort_order": 2,
+      "id": 2
+    }
+  ]
+}
